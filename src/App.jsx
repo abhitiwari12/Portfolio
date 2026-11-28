@@ -101,7 +101,7 @@ export default function Portfolio() {
         </p>
 
         <p className="opacity-60 mt-4">
-          My interests lie in <span className="font-medium">LLMs, RAG systems, Computer Vision</span>, and full-stack development — combining AI with modern web technologies to build impactful solutions.
+          My interests lie in <span className="font-medium">LLMs, RAG systems, Computer Vision</span>, and full-stack development, combining AI with modern web technologies to build impactful solutions.
         </p>
 
         {/* Highlights */}
