@@ -1,313 +1,120 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
-
-// Icons (inline SVG)
-const LinkedinIcon = () => (
-  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.8 0-5 2.2-5 5v14c0 2.8 2.2 5 5 5h14c2.8 0 5-2.2 5-5v-14c0-2.8-2.2-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.3c-1 0-1.8-.8-1.8-1.7s.8-1.7 1.8-1.7 1.8.8 1.8 1.7-.8 1.7-1.8 1.7zm13.5 11.3h-3v-5.4c0-1.3-.5-2.2-1.7-2.2-.9 0-1.4.6-1.6 1.1-.1.2-.1.5-.1.8v5.7h-3s.1-9.3 0-10h3v1.4c.4-.7 1.2-1.6 2.9-1.6 2.1 0 3.7 1.4 3.7 4.4v5.8z"/></svg>
-);
-
-const GithubIcon = () => (
-  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5c-6.6 0-12 5.4-12 12 0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 .1.7 1.8 2.7 1.2.1-.7.4-1.2.7-1.5-2.7-.3-5.6-1.3-5.6-5.9 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.2 1.2.9-.3 1.9-.5 2.9-.5s2 .2 2.9.5c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.9.1 3.2.7.8 1.2 1.8 1.2 3.1 0 4.6-2.9 5.6-5.6 5.9.4.3.8 1 .8 2v3c0 .3.2.7.8.6 4.8-1.6 8.2-6.1 8.2-11.4 0-6.6-5.4-12-12-12z"/></svg>
-);
-
-const MailIcon = () => (
-  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 13.5l-12-9v18h24v-18l-12 9zm12-10.5h-24l12 9 12-9z"/></svg>
-);
+import heroPortrait from "./assets/hero.png";
 
 const projects = [
-  {
-    title: "Fraud Detection System",
-    desc: "Machine learning-based fraud detection using classification algorithms to identify suspicious transactions.",
-    github: "https://github.com/abhitiwari12/fraud-detection",
-    demo: "#"
-  },
-  {
-    title: "Misinformation Detection System",
-    desc: "NLP-based system to detect fake news and misinformation using text classification techniques.",
-    github: "https://github.com/abhitiwari12/misinfo-detector",
-    demo: "#"
-  },
-  {
-    title: "AI Investment Planner",
-    desc: "Intelligent investment recommendation system using data analysis and predictive modeling.",
-    github: "https://github.com/abhitiwari12/investment-planner",
-    demo: "#"
-  }
+  { number: "01", title: "Fraud Detection System", type: "Machine Learning", description: "A classification-based approach to flag suspicious transactions and explore patterns in financial data.", stack: ["Python", "scikit-learn", "Pandas"], link: "https://github.com/abhitiwari12/fraud-detection", accent: "coral" },
+  { number: "02", title: "Misinformation Detection", type: "Natural Language Processing", description: "An NLP project exploring how text classification can help identify misleading and unreliable content.", stack: ["Python", "NLP", "Machine Learning"], link: "https://github.com/abhitiwari12/misinfo-detector", accent: "blue" },
+  { number: "03", title: "AI Investment Planner", type: "Applied AI", description: "A data-driven investment planning concept built around analysis, predictive modelling and recommendations.", stack: ["Python", "Data Analysis", "ML"], link: "https://github.com/abhitiwari12/investment-planner", accent: "lime" },
 ];
 
-const sectionVariant = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-};
+const skills = [
+  { title: "AI & Machine Learning", items: "Python · TensorFlow · OpenCV · scikit-learn · RAG · LLMs" },
+  { title: "Development", items: "JavaScript · React · Node.js · REST APIs · FastAPI" },
+  { title: "Data & Tools", items: "Pandas · MySQL · Git · Linux · Data Visualisation" },
+];
+
+const socials = [
+  { label: "GitHub", href: "https://github.com/abhitiwari12" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/abhi-tiwari-18715727b/" },
+  { label: "Email", href: "mailto:tiwariabhi1211@gmail.com" },
+];
+
+function Arrow({ diagonal = false }) {
+  return <span aria-hidden="true" className="arrow">{diagonal ? "↗" : "→"}</span>;
+}
+
+function SectionLabel({ index, children }) {
+  return <div className="section-label"><span>{index}</span><span>{children}</span></div>;
+}
 
 export default function Portfolio() {
-  const [dark, setDark] = useState(true);
-  const [cursor, setCursor] = useState({ x: 0, y: 0 });
-
+  const [menuOpen, setMenuOpen] = useState(false);
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
+  const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
 
-  useEffect(() => {
-    const move = (e) => setCursor({ x: e.clientX, y: e.clientY });
-    window.addEventListener("mousemove", move);
-    return () => window.removeEventListener("mousemove", move);
-  }, []);
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <div className={dark ? "bg-black text-white overflow-x-hidden" : "bg-white text-black"}>
+    <main className="site-shell">
+      <motion.div className="scroll-progress" style={{ scaleX: progress }} />
+      <header className="site-nav">
+        <a className="wordmark" href="#home" onClick={closeMenu}>AT<span>®</span></a>
+        <button className="menu-toggle" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "CLOSE −" : "MENU +"}</button>
+        <nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation">
+          {[["About", "#about"], ["Work", "#work"], ["Ventures", "#ventures"], ["Journey", "#journey"], ["Contact", "#contact"]].map(([label, href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
+          <a className="nav-availability" href="mailto:tiwariabhi1211@gmail.com">LET'S TALK <Arrow diagonal /></a>
+        </nav>
+      </header>
 
-      {/* Scroll Progress */}
-      <motion.div style={{ scaleX }} className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-blue-500 origin-left z-50" />
-
-      {/* Cursor */}
-      <motion.div className="fixed w-6 h-6 rounded-full bg-purple-500/30 pointer-events-none z-50" animate={{ x: cursor.x - 12, y: cursor.y - 12 }} />
-
-      {/* Navbar */}
-      <nav className="flex justify-between items-center px-8 py-4 backdrop-blur-xl bg-white/5 border-b border-white/10 sticky top-0 z-40">
-        <h1 className="font-semibold tracking-wide">ABHI TIWARI</h1>
-        <div className="flex gap-6 text-sm">
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
+      <section className="hero section-wrap" id="home">
+        <div className="hero-copy">
+          <motion.p className="eyebrow" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .1 }}>AHMEDABAD, INDIA <span className="live-dot" /> OPEN TO OPPORTUNITIES</motion.p>
+          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }}>Curious mind.<br /><span className="outline-text">Builder's</span> instinct.</motion.h1>
+          <div className="hero-role"><span>I BUILD</span><TypeAnimation sequence={["AI-powered products.", 1800, "useful digital tools.", 1800, "ideas into reality.", 1800]} wrapper="strong" speed={55} repeat={Infinity} /></div>
+          <p className="hero-intro">I'm Abhi Tiwari — an AI & ML focused computer science student, developer and aspiring founder. I like turning complex ideas into things people can actually use.</p>
+          <div className="hero-actions"><a className="button button-dark" href="#work">EXPLORE MY WORK <Arrow diagonal /></a><a className="text-link" href="mailto:tiwariabhi1211@gmail.com">GET IN TOUCH <Arrow /></a></div>
         </div>
-        <button onClick={() => setDark(!dark)} className="text-xs">Theme</button>
-      </nav>
+        <motion.div className="hero-visual" initial={{ opacity: 0, scale: .94, rotate: 2 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: .8, delay: .2 }}>
+          <div className="portrait-frame"><img src={heroPortrait} alt="Portrait of Abhi Tiwari" /></div>
+          <div className="portrait-sticker sticker-top">AI / ML<br />& SOFTWARE</div>
+          <div className="portrait-sticker sticker-bottom">BUILT WITH<br />CURIOSITY ✳</div>
+          <span className="visual-index">FIG. 01 — THE BUILDER</span>
+        </motion.div>
+        <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /><span>01 / 05</span></div>
+        <span className="hero-star star-one">✳</span><span className="hero-star star-two">✳</span>
+      </section>
 
-      {/* Hero */}
-      <section className="h-screen flex flex-col justify-center items-center text-center">
-        <motion.h1 initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-6xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
-          ABHI TIWARI
-        </motion.h1>
+      <section className="ticker" aria-label="Areas of interest"><div className="ticker-track">{Array.from({ length: 2 }).map((_, i) => <span key={i}>ARTIFICIAL INTELLIGENCE <b>✳</b> PRODUCT THINKING <b>✳</b> SOFTWARE DEVELOPMENT <b>✳</b> EXPERIMENTATION <b>✳</b> </span>)}</div></section>
 
-        <TypeAnimation sequence={["AI Engineer", 2000, "ML Developer", 2000, "Full Stack Developer", 2000]} repeat={Infinity} />
-
-        <div className="flex gap-4 mt-6">
-          <a href="https://www.linkedin.com/in/abhi-tiwari-18715727b/"><LinkedinIcon /></a>
-          <a href="https://github.com/abhitiwari12" target="_blank" rel="noopener noreferrer" className="hover:scale-110 transition">
-          <GithubIcon />
-        </a>
-          <a href="mailto:tiwariabhi1211@gmail.com"><MailIcon /></a>
+      <section className="content-section about-section section-wrap" id="about">
+        <SectionLabel index="01">A LITTLE ABOUT ME</SectionLabel>
+        <div className="about-grid">
+          <h2>Not just writing code.<br /><span className="accent-text">Building with intent.</span></h2>
+          <div className="about-copy"><p className="lead">I’m pursuing a B.Tech in Computer Science with a specialisation in Artificial Intelligence & Machine Learning at Karnavati University.</p><p>My curiosity sits at the intersection of intelligent systems and real-world products — from LLMs and retrieval-augmented generation to computer vision and full-stack development. I enjoy learning by shipping, experimenting and iterating.</p><div className="quick-facts"><div><strong>25+</strong><span>INDUSTRY CERTIFICATIONS</span></div><div><strong>2027</strong><span>EXPECTED GRADUATION</span></div><div><strong>∞</strong><span>IDEAS TO EXPLORE</span></div></div></div>
         </div>
       </section>
 
-      {/* Introduction */}
-      <motion.section variants={sectionVariant} initial="hidden" whileInView="visible" className="p-12 text-center max-w-3xl mx-auto" id="about">
-        <h2 className="text-3xl font-semibold mb-4">Introduction</h2>
+      <section className="content-section work-section section-wrap" id="work">
+        <SectionLabel index="02">SELECTED WORK</SectionLabel>
+        <div className="section-heading-row"><h2>Ideas made<br /><span className="accent-text">tangible.</span></h2><p>A selection of projects exploring machine learning, language and applied AI. Each one is a chance to learn by building.</p></div>
+        <div className="project-list">{projects.map((project) => <motion.article className={`project-card ${project.accent}`} key={project.number} whileHover={{ y: -5 }} transition={{ duration: .2 }}><div className="project-number">{project.number} / PROJECT</div><div className="project-main"><p className="project-type">{project.type}</p><h3>{project.title}</h3><p className="project-description">{project.description}</p><div className="tag-list">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div></div><a className="project-link" href={project.link} target="_blank" rel="noreferrer" aria-label={`View ${project.title} on GitHub`}><Arrow diagonal /></a></motion.article>)}</div>
+        <a className="text-link all-work" href="https://github.com/abhitiwari12" target="_blank" rel="noreferrer">MORE EXPERIMENTS ON GITHUB <Arrow diagonal /></a>
+      </section>
 
-        <p className="opacity-80 leading-relaxed text-lg">
-          I’m <span className="font-semibold text-white">ABHI TIWARI</span>, a B.Tech Computer Science student specializing in 
-          <span className="text-purple-400 font-medium"> Artificial Intelligence & Machine Learning</span>. 
-          I focus on building <span className="text-blue-400 font-medium">intelligent systems</span>, solving real-world problems, and creating scalable digital products.
-        </p>
-
-        <p className="opacity-60 mt-4">
-          My interests lie in <span className="font-medium">LLMs, RAG systems, Computer Vision</span>, and full-stack development, combining AI with modern web technologies to build impactful solutions.
-        </p>
-
-        {/* Highlights */}
-        <div className="flex justify-center gap-4 flex-wrap mt-6">
-          {["AI/ML Focused", "25+ Certifications", "Full Stack Developer"].map((item, i) => (
-            <motion.span key={i} whileHover={{ scale: 1.1 }} className="px-4 py-2 text-sm bg-white/5 border border-white/10 rounded-full">
-              {item}
-            </motion.span>
-          ))}
+      <section className="content-section ventures-section section-wrap" id="ventures">
+        <SectionLabel index="03">BEYOND THE SCREEN</SectionLabel>
+        <div className="ventures-intro"><h2>Building things<br />that <span className="accent-text">can live</span><br />in the real world.</h2><p>Technology is only part of the story. I’m interested in the messy, exciting work of turning ideas into products, brands and businesses.</p></div>
+        <div className="venture-grid">
+          <article className="venture-card venture-main"><span className="venture-kicker">01 / VENTURE BUILDING</span><div className="venture-symbol">N<span>✳</span></div><h3>NEXARIS</h3><p>A venture studio exploring practical software products and digital solutions — from SaaS concepts to tools for everyday businesses.</p><span className="venture-foot">PRODUCTS · SOFTWARE · EXPERIMENTS</span></article>
+          <article className="venture-card venture-secondary"><span className="venture-kicker">02 / CONSUMER BRAND</span><div className="arika-mark">A.</div><h3>ARIKA</h3><p>An everyday spice brand concept focused on accessible products and thoughtful distribution.</p><span className="venture-foot">BRAND · OPERATIONS · DISTRIBUTION</span></article>
+          <article className="venture-note"><span>THE APPROACH</span><p>Start small. Understand the problem. Build, test, learn, repeat.</p><span className="note-spark">✳</span></article>
         </div>
-      </motion.section>
+      </section>
 
-      {/* Skills */}
-      <motion.section variants={sectionVariant} initial="hidden" whileInView="visible" className="p-12 max-w-5xl mx-auto">
-        <h2 className="text-3xl font-semibold mb-6 text-center">Skills</h2>
-        <div className="grid md:grid-cols-3 gap-6">
-          {["Python, JavaScript, C++", "React, Node.js, Git", "ML, TensorFlow, OpenCV"].map((s, i) => (
-            <motion.div key={i} whileHover={{ scale: 1.05 }} className="p-4 bg-white/5 backdrop-blur rounded-xl border border-white/10">{s}</motion.div>
-          ))}
+      <section className="content-section capabilities-section section-wrap">
+        <SectionLabel index="04">TOOLS OF THE TRADE</SectionLabel><div className="capabilities-heading"><h2>Curiosity, meet<br /><span className="accent-text">capability.</span></h2><p>My current toolkit — always evolving as I take on new problems.</p></div>
+        <div className="skill-list">{skills.map((skill, i) => <div className="skill-row" key={skill.title}><span className="skill-index">0{i + 1}</span><h3>{skill.title}</h3><p>{skill.items}</p><span className="skill-plus">↗</span></div>)}</div>
+      </section>
+
+      <section className="content-section journey-section section-wrap" id="journey">
+        <SectionLabel index="05">THE JOURNEY SO FAR</SectionLabel><h2>Learning by<br /><span className="accent-text">doing.</span></h2>
+        <div className="timeline">
+          <article><span className="timeline-year">2023 — 2027</span><div><h3>B.Tech · Computer Science (AI & ML)</h3><p>Karnavati University · Ahmedabad</p><small>Exploring computer science, intelligent systems and the craft of building software.</small></div></article>
+          <article><span className="timeline-year">2024</span><div><h3>Social Media Intern</h3><p>Karma Foundation · Ahmedabad</p><small>Supported digital communication and awareness campaigns across social platforms.</small></div></article>
+          <article><span className="timeline-year">2025 — NOW</span><div><h3>Leadership, sport & community</h3><p>AAYAM · KUSGC · NCC</p><small>Discipline Vice Chairperson at AAYAM, Sports Committee member, university athlete and NCC cadet.</small></div></article>
+          <article><span className="timeline-year">2026</span><div><h3>AI Engineering Internship</h3><p>SID Clinic · Ahmedabad</p><small>AI-focused internship experience alongside independent project work and product exploration.</small></div></article>
         </div>
-      </motion.section>
+      </section>
 
-      {/* Languages */}
-      <motion.section variants={sectionVariant} initial="hidden" whileInView="visible" className="p-12 max-w-4xl mx-auto">
-        <h2 className="text-3xl font-semibold mb-6 text-center">Languages</h2>
-        <div className="flex flex-wrap justify-center gap-4">
-          {["Gujarati", "Hindi", "English"].map((lang, i) => (
-            <motion.span key={i} whileHover={{ scale: 1.1 }} className="px-4 py-2 bg-white/5 backdrop-blur rounded-full border border-white/10">
-              {lang}
-            </motion.span>
-          ))}
-        </div>
-      </motion.section>
+      <section className="sports-band">
+        <div className="sports-inner section-wrap"><div><span className="sports-label">OFF THE KEYBOARD</span><h2>Play hard.<br /><span>Think sharper.</span></h2></div><div className="sports-copy"><p>Cricket and kabaddi have shaped how I approach teamwork, pressure and leadership. I’ve represented the university in sport, captained teams and competed at inter-university and All India University level.</p><div className="sports-tags"><span>CRICKET</span><span>KABADDI</span><span>NCC C CERTIFICATE</span></div><p className="sports-aside">And yes, Virat Kohli is a constant source of inspiration.</p></div><span className="sports-mark">✳</span></div>
+      </section>
 
-      {/* Education */}
-      <motion.section variants={sectionVariant} initial="hidden" whileInView="visible" className="p-12 max-w-4xl mx-auto">
-        <h2 className="text-3xl font-semibold mb-6 text-center">Education</h2>
+      <section className="content-section education-section section-wrap"><SectionLabel index="06">FOUNDATIONS</SectionLabel><div className="education-grid"><div><h2>Where it<br /><span className="accent-text">started.</span></h2><p>Strong fundamentals, a curious mindset and a willingness to keep learning.</p></div><div className="education-items"><article><span>2023 — 2027</span><h3>B.Tech, Computer Science</h3><p>Artificial Intelligence & Machine Learning · Karnavati University</p></article><article><span>COMPLETED 2023</span><h3>Higher Secondary · Science</h3><p>Shree Swaminarayan Gurukul · Gandhinagar</p></article></div></div></section>
 
-        <div className="space-y-6">
-          <motion.div whileHover={{ scale: 1.02 }} className="p-6 bg-white/5 backdrop-blur rounded-xl border border-white/10">
-            <h3 className="font-semibold text-lg">B.Tech in Computer Science (AI & ML)</h3>
-            <p className="opacity-70">Karnavati University</p>
-            <p className="text-sm opacity-60">2023 - 2027 (Expected)</p>
-          </motion.div>
-
-          <motion.div whileHover={{ scale: 1.02 }} className="p-6 bg-white/5 backdrop-blur rounded-xl border border-white/10">
-            <h3 className="font-semibold text-lg">Higher Secondary Education</h3>
-            <p className="opacity-70">Shree Swaminarayan Gurukul, Gandhinagar (Science Stream)</p>
-            <p className="text-sm opacity-60">Completed 2023</p>
-          </motion.div>
-        </div>
-      </motion.section>
-
-      {/* Leadership & Activities */}
-      <motion.section variants={sectionVariant} initial="hidden" whileInView="visible" className="p-12 max-w-4xl mx-auto">
-        <h2 className="text-3xl font-semibold mb-6 text-center">Leadership & Activities</h2>
-
-        <div className="space-y-6">
-          <motion.div whileHover={{ scale: 1.02 }} className="p-6 bg-white/5 backdrop-blur rounded-xl border border-white/10">
-            <h3 className="font-semibold text-lg">Discipline Vice Chairperson</h3>
-            <p className="opacity-70">AAYAM - UIT Student Committee</p>
-            <p className="text-sm opacity-60">2025 - Present</p>
-            <p className="text-sm mt-2">
-              <a href="https://aayam.online/team" target="_blank" rel="noopener noreferrer" className="text-purple-400 hover:underline">
-                View Team: aayam.online/team
-              </a>
-            </p>
-            
-            <ul className="list-disc ml-5 mt-3 text-sm opacity-70 space-y-1">
-              <li>Managed discipline and coordination during college events and activities.</li>
-              <li>Collaborated with team members to ensure smooth execution of student initiatives.</li>
-              <li>Developed leadership, communication, and team management skills.</li>
-            </ul>
-          </motion.div>
-
-          <motion.div whileHover={{ scale: 1.02 }} className="p-6 bg-white/5 backdrop-blur rounded-xl border border-white/10">
-            <h3 className="font-semibold text-lg">Sports Committee Member</h3>
-            <p className="opacity-70">KUSGC - Karnavati University</p>
-            <p className="text-sm opacity-60">2024 - Present</p>
-            <ul className="list-disc ml-5 mt-3 text-sm opacity-70 space-y-1">
-              <li>Assisted in organizing and managing university sports events.</li>
-              <li>Contributed to coordination and execution of activities.</li>
-            </ul>
-          </motion.div>
-
-          <motion.div whileHover={{ scale: 1.02 }} className="p-6 bg-white/5 backdrop-blur rounded-xl border border-white/10">
-            <h3 className="font-semibold text-lg">NCC Cadet</h3>
-            <p className="opacity-70">National Cadet Corps</p>
-            <p className="text-sm opacity-60">2023 - Present</p>
-            <ul className="list-disc ml-5 mt-3 text-sm opacity-70 space-y-1">
-              <li>Developed discipline, leadership, and teamwork through structured training.</li>
-            </ul>
-          </motion.div>
-
-          <motion.div whileHover={{ scale: 1.02 }} className="p-6 bg-white/5 backdrop-blur rounded-xl border border-white/10">
-            <h3 className="font-semibold text-lg">University Athlete</h3>
-            <p className="opacity-70">Karnavati University Main Team</p>
-            <p className="text-sm opacity-60">2023 - Present</p>
-            <ul className="list-disc ml-5 mt-3 text-sm opacity-70 space-y-1">
-              <li>Represented university in Cricket and Kabaddi at competitive levels.</li>
-              <li>Demonstrated teamwork, discipline, and strategic thinking.</li>
-            </ul>
-          </motion.div>
-        </div>
-      </motion.section>
-
-      {/* Experience */}
-      <motion.section variants={sectionVariant} initial="hidden" whileInView="visible" className="p-12 max-w-4xl mx-auto">
-        <h2 className="text-3xl font-semibold mb-6 text-center">Experience</h2>
-
-        <div className="space-y-6">
-          {/* Karma Foundation */}
-          <motion.div whileHover={{ scale: 1.02 }} className="p-6 bg-white/5 backdrop-blur rounded-xl border border-white/10">
-            <h3 className="font-semibold text-lg">Social Media Intern</h3>
-            <p className="opacity-70">Karma Foundation · Ahmedabad, Gujarat</p>
-            <p className="text-sm opacity-60">June 2024 – July 2024</p>
-            <ul className="list-disc ml-5 mt-3 text-sm opacity-70 space-y-1">
-              <li>Created and scheduled impactful social media content (posts, infographics, videos) across LinkedIn, Instagram, and Facebook.</li>
-              <li>Engaged with the community by responding to queries and fostering conversations around social impact themes.</li>
-              <li>Supported planning and execution of awareness campaigns on education, water conservation, cleanliness, and science promotion.</li>
-              <li>Analyzed engagement metrics to improve content strategy and platform growth.</li>
-            </ul>
-          </motion.div>
-
-          {/* AI/ML Experience */}
-          <motion.div whileHover={{ scale: 1.02 }} className="p-6 bg-white/5 backdrop-blur rounded-xl border border-white/10">
-            <h3 className="font-semibold text-lg">AI/ML Project Developer</h3>
-            <p className="opacity-70">Self-Driven / Academic Projects</p>
-            <p className="text-sm opacity-60">2025 - Present</p>
-            <ul className="list-disc ml-5 mt-3 text-sm opacity-70 space-y-1">
-              <li>Built AI-based applications including chatbot, recommendation systems, and computer vision models.</li>
-              <li>Worked with LLMs and RAG pipelines for intelligent data retrieval and response generation.</li>
-              <li>Applied machine learning techniques for solving real-world problems.</li>
-            </ul>
-          </motion.div>
-
-          {/* Full Stack */}
-          <motion.div whileHover={{ scale: 1.02 }} className="p-6 bg-white/5 backdrop-blur rounded-xl border border-white/10">
-            <h3 className="font-semibold text-lg">Full Stack Developer (Learning Phase)</h3>
-            <p className="opacity-70">Personal & Practice Projects</p>
-            <p className="text-sm opacity-60">2024 - Present</p>
-            <ul className="list-disc ml-5 mt-3 text-sm opacity-70 space-y-1">
-              <li>Developed responsive web applications using React, Node.js, and modern UI frameworks.</li>
-              <li>Implemented REST APIs and handled frontend-backend integration.</li>
-              <li>Focused on building scalable and user-friendly digital products.</li>
-            </ul>
-          </motion.div>
-        </div>
-      </motion.section>
-
-      {/* Certifications */}
-      <motion.section variants={sectionVariant} initial="hidden" whileInView="visible" className="p-12 max-w-4xl mx-auto">
-        <h2 className="text-3xl font-semibold mb-6 text-center">Certifications</h2>
-        <div className="grid md:grid-cols-2 gap-4">
-          {[
-            "RAG Fine-Tuning (Apr 2026)",
-            "Advanced RAG Applications (Apr 2026)",
-            "LLM Foundations (Feb 2026)",
-            "Generative AI (Feb 2026)",
-            "Introduction to LLMs (Jan 2026)",
-            "Advanced LLMs with RAG (Oct 2025)",
-            "Computer Vision (Aug 2025)",
-            "Python for Data Science (Dec 2025)",
-            "Full-Stack JS (Jan 2026)",
-            "MySQL Essential Training (Oct 2025)",
-            "Git Essential Training (Oct 2025)",
-            "Linux & Unix (Dec 2025)",
-            "Cybersecurity Foundations (Dec 2025)",
-            "Digital Forensics (Aug 2025)",
-            "AI for Cybersecurity (Oct 2025)",
-            "R for Data Science (Aug 2025)",
-            "Data Visualization (Aug 2025)",
-            "Operations Management (Mar 2026)",
-            "Quality Management (Mar 2026)",
-            "Supply Chain Management (Mar 2026)",
-            "Communication Skills (Mar 2026)",
-            "Ethics in Engineering (NPTEL 2024)",
-            "Constitution Law & Public Administration (NPTEL 2025)",
-            "Digital Marketing Fundamentals (2023)",
-            "AI + Python + Chatbot Foundation (Edunet 2025)"
-          ].map((c, i) => (
-            <motion.div key={i} whileHover={{ scale: 1.05 }} className="p-4 bg-white/5 backdrop-blur rounded-xl border border-white/10">
-              {c}
-            </motion.div>
-          ))}
-        </div>
-      </motion.section>
-
-      {/* Projects */}
-      <motion.section id="projects" variants={sectionVariant} initial="hidden" whileInView="visible" className="p-12 max-w-6xl mx-auto">
-        <h2 className="text-3xl font-semibold mb-8 text-center">Projects</h2>
-        <div className="grid md:grid-cols-3 gap-6">
-          {projects.map((p, i) => (
-            <motion.div key={i} whileHover={{ scale: 1.07 }} className="p-6 bg-white/5 backdrop-blur rounded-xl border border-white/10">
-              <h3 className="font-semibold mb-2">{p.title}</h3>
-              <p className="opacity-70 mb-3">{p.desc}</p>
-              <div className="flex gap-3 text-sm">
-                <a href={p.github}>GitHub</a>
-                
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.section>
-
-      <footer className="text-center p-6 opacity-60">© 2026 ABHI TIWARI</footer>
-    </div>
+      <footer className="contact-section" id="contact"><div className="section-wrap"><SectionLabel index="07">HAVE A GOOD ONE IN MIND?</SectionLabel><h2>Let's make<br /><span>it happen.</span></h2><a className="contact-email" href="mailto:tiwariabhi1211@gmail.com">tiwariabhi1211@gmail.com <Arrow diagonal /></a><div className="footer-bottom"><a className="wordmark footer-logo" href="#home">AT<span>®</span></a><div className="social-links">{socials.map(s => <a key={s.label} href={s.href} target={s.label === "Email" ? undefined : "_blank"} rel="noreferrer">{s.label} <Arrow diagonal /></a>)}</div><span>© {new Date().getFullYear()} ABHI TIWARI · AHMEDABAD, INDIA</span></div></div></footer>
+    </main>
   );
 }
