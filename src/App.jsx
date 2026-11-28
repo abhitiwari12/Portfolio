@@ -1,3 +1,4 @@
+import "./App.css";
 import { useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
@@ -104,7 +105,7 @@ export default function Portfolio() {
           <article><span className="timeline-year">2023 — 2027</span><div><h3>B.Tech · Computer Science (AI & ML)</h3><p>Karnavati University · Ahmedabad</p><small>Exploring computer science, intelligent systems and the craft of building software.</small></div></article>
           <article><span className="timeline-year">2024</span><div><h3>Social Media Intern</h3><p>Karma Foundation · Ahmedabad</p><small>Supported digital communication and awareness campaigns across social platforms.</small></div></article>
           <article><span className="timeline-year">2025 — NOW</span><div><h3>Leadership, sport & community</h3><p>AAYAM · KUSGC · NCC</p><small>Discipline Vice Chairperson at AAYAM, Sports Committee member, university athlete and NCC cadet.</small></div></article>
-          <article><span className="timeline-year">2026</span><div><h3>AI Engineering Internship</h3><p>SID Clinic · Ahmedabad</p><small>AI-focused internship experience alongside independent project work and product exploration.</small></div></article>
+          <article><span className="timeline-year">MAY — AUG 2026</span><div><h3>AI Intern</h3><p>SID Clinic · Ahmedabad</p><small>Contributed to AI-focused work in a clinic environment while developing practical engineering experience.</small></div></article>
         </div>
       </section>
 
