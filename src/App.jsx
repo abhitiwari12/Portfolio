@@ -32,20 +32,21 @@ function SectionLabel({ index, children }) {
 
 export default function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
 
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <main className="site-shell">
+    <main className={darkMode ? "site-shell theme-dark" : "site-shell"}>
       <motion.div className="scroll-progress" style={{ scaleX: progress }} />
       <header className="site-nav">
         <a className="wordmark" href="#home" onClick={closeMenu}>AT<span>®</span></a>
         <button className="menu-toggle" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "CLOSE −" : "MENU +"}</button>
         <nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation">
           {[["About", "#about"], ["Work", "#work"], ["Ventures", "#ventures"], ["Journey", "#journey"], ["Contact", "#contact"]].map(([label, href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
-          <a className="nav-availability" href="mailto:tiwariabhi1211@gmail.com">LET'S TALK <Arrow diagonal /></a>
+          <button className="theme-toggle" onClick={() => setDarkMode(!darkMode)} aria-label="Toggle colour theme">{darkMode ? "LIGHT MODE" : "DARK MODE"}</button><a className="nav-availability" href="mailto:tiwariabhi1211@gmail.com">LET'S TALK <Arrow diagonal /></a>
         </nav>
       </header>
 
