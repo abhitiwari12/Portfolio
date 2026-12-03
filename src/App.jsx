@@ -127,7 +127,7 @@ export default function Portfolio() {
             <p className="lor-recommender">Ms. Vaishnavi Chauhan</p>
             <p className="lor-role">Assistant Professor · Unitedworld Institute of Technology<br />Karnavati University</p>
             <p className="lor-summary">A faculty recommendation highlighting my work across Data Visualization, LLMs, Agentic AI and projects including theScientist, Fraud Detection and Misinformation Detection.</p>
-            <div className="lor-card-bottom"><span>DATED 01 DEC 2026</span><a href="/assets/lor/LOR_Abhi_Tiwari.pdf" target="_blank" rel="noreferrer">VIEW LETTER <Arrow diagonal /></a></div>
+            <div className="lor-card-bottom"><span>DATED 01 DEC 2026</span><div className="lor-actions"><a href="/assets/lor/LOR_Abhi_Tiwari.pdf" target="_blank" rel="noreferrer">VIEW LETTER <Arrow diagonal /></a><a href="/assets/lor/LOR_Abhi_Tiwari.pdf" download="Abhi_Tiwari_Letter_of_Recommendation.pdf">DOWNLOAD PDF <Arrow diagonal /></a></div></div>
           </article>
         </div>
       </section>
