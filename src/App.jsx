@@ -45,7 +45,7 @@ export default function Portfolio() {
         <a className="wordmark" href="#home" onClick={closeMenu}>AT<span>®</span></a>
         <button className="menu-toggle" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "CLOSE −" : "MENU +"}</button>
         <nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation">
-          {[["About", "#about"], ["Work", "#work"], ["Ventures", "#ventures"], ["Journey", "#journey"], ["Contact", "#contact"]].map(([label, href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
+          {[["About", "#about"], ["Work", "#work"], ["Ventures", "#ventures"], ["Journey", "#journey"], ["LOR", "#recommendations"], ["Contact", "#contact"]].map(([label, href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
           <button className="theme-toggle" onClick={() => setDarkMode(!darkMode)} aria-label="Toggle colour theme">{darkMode ? "LIGHT MODE" : "DARK MODE"}</button><a className="nav-availability" href="mailto:tiwariabhi1211@gmail.com">LET'S TALK <Arrow diagonal /></a>
         </nav>
       </header>
@@ -116,7 +116,23 @@ export default function Portfolio() {
 
       <section className="content-section education-section section-wrap"><SectionLabel index="06">FOUNDATIONS</SectionLabel><div className="education-grid"><div><h2>Where it<br /><span className="accent-text">started.</span></h2><p>Strong fundamentals, a curious mindset and a willingness to keep learning.</p></div><div className="education-items"><article><span>2023 — 2027</span><h3>B.Tech, Computer Science</h3><p>Artificial Intelligence & Machine Learning · Karnavati University</p></article><article><span>COMPLETED 2023</span><h3>Higher Secondary · Science</h3><p>Shree Swaminarayan Gurukul · Gandhinagar</p></article></div></div></section>
 
-      <footer className="contact-section" id="contact"><div className="section-wrap"><SectionLabel index="07">HAVE A GOOD ONE IN MIND?</SectionLabel><h2>Let's make<br /><span>it happen.</span></h2><a className="contact-email" href="mailto:tiwariabhi1211@gmail.com">tiwariabhi1211@gmail.com <Arrow diagonal /></a><div className="footer-bottom"><a className="wordmark footer-logo" href="#home">AT<span>®</span></a><div className="social-links">{socials.map(s => <a key={s.label} href={s.href} target={s.label === "Email" ? undefined : "_blank"} rel="noreferrer">{s.label} <Arrow diagonal /></a>)}</div><span>© {new Date().getFullYear()} ABHI TIWARI · AHMEDABAD, INDIA</span></div></div></footer>
+      <section className="content-section lor-section section-wrap" id="recommendations">
+        <SectionLabel index="07">RECOMMENDATIONS</SectionLabel>
+        <div className="lor-layout">
+          <div><h2>A few words<br />from <span className="accent-text">those who taught me.</span></h2><p className="lor-intro">A recommendation from my academic journey, recognising my curiosity, technical foundation and potential to grow.</p></div>
+          <article className="lor-card">
+            <div className="lor-card-top"><span>LETTER OF RECOMMENDATION</span><span>01 / 01</span></div>
+            <div className="lor-monogram">KU<span>✳</span></div>
+            <h3>Academic Recommendation</h3>
+            <p className="lor-recommender">Ms. Vaishnavi Chauhan</p>
+            <p className="lor-role">Assistant Professor · Unitedworld Institute of Technology<br />Karnavati University</p>
+            <p className="lor-summary">A faculty recommendation highlighting my work across Data Visualization, LLMs, Agentic AI and projects including theScientist, Fraud Detection and Misinformation Detection.</p>
+            <div className="lor-card-bottom"><span>DATED 01 DEC 2026</span><a href="/assets/lor/LOR_Abhi_Tiwari.pdf" target="_blank" rel="noreferrer">VIEW LETTER <Arrow diagonal /></a></div>
+          </article>
+        </div>
+      </section>
+
+      <footer className="contact-section" id="contact"><div className="section-wrap"><SectionLabel index="08">HAVE A GOOD ONE IN MIND?</SectionLabel><h2>Let's make<br /><span>it happen.</span></h2><a className="contact-email" href="mailto:tiwariabhi1211@gmail.com">tiwariabhi1211@gmail.com <Arrow diagonal /></a><div className="footer-bottom"><a className="wordmark footer-logo" href="#home">AT<span>®</span></a><div className="social-links">{socials.map(s => <a key={s.label} href={s.href} target={s.label === "Email" ? undefined : "_blank"} rel="noreferrer">{s.label} <Arrow diagonal /></a>)}</div><span>© {new Date().getFullYear()} ABHI TIWARI · AHMEDABAD, INDIA</span></div></div></footer>
     </main>
   );
 }
